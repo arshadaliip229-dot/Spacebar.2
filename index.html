@@ -1,0 +1,840 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spacebar Counter: Test Your Spacebar Speed Online</title>
+<style>
+    /* Reset & Base Styles */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+        background-color: #e2e8f0;
+        background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+        background-size: 20px 20px;
+        color: #333;
+        padding: 20px;
+    }
+
+    /* Container (Top, Bottom, Left, Right Spacing) */
+    .container {
+        max-width: 1100px;
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    /* Navbar Styling (3D Effect) */
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(145deg, #1e293b, #0f172a);
+        padding: 15px 25px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    .logo a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 22px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+    .logo span { color: #facc15; }
+
+    .nav-links {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .nav-links a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        padding: 5px 10px;
+        border-radius: 5px;
+    }
+    .nav-links a:hover { 
+        color: #facc15; 
+        background: rgba(255,255,255,0.05);
+    }
+
+    /* Top Bar Buttons (3D) */
+    .top-buttons {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-link {
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 14px;
+        transition: all 0.2s ease;
+        display: inline-block;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .btn-login { 
+        background: linear-gradient(145deg, #ffffff, #f1f5f9); 
+        border: 1px solid #cbd5e1; 
+        color: #333; 
+    }
+    .btn-login:hover { background: #ffffff; transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+
+    .btn-dark { 
+        background: linear-gradient(145deg, #1e293b, #0f172a); 
+        color: #fff; 
+        border: none; 
+    }
+    .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.25); }
+
+    .btn-yellow { 
+        background: linear-gradient(145deg, #facc15, #eab308); 
+        color: #333; 
+        border: none; 
+    }
+    .btn-yellow:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(234, 179, 8, 0.4); }
+
+    /* Main Layout Grid */
+    .main-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    /* Left Side: Counter Box (3D Card) */
+    .counter-box {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08), inset 0 -3px 0 rgba(0,0,0,0.05);
+        border: 1px solid #e2e8f0;
+    }
+
+    /* Time Selection Buttons */
+    .time-selector {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .time-btn {
+        background: linear-gradient(145deg, #ffffff, #f1f5f9);
+        border: 1px solid #e2e8f0;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        color: #475569;
+        font-weight: 700;
+        transition: all 0.2s;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .time-btn.active, .time-btn:hover {
+        background: linear-gradient(145deg, #2563eb, #1d4ed8);
+        color: #fff;
+        border-color: #1d4ed8;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Custom Time Input */
+    .custom-time {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .custom-time input {
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        width: 90px;
+        outline: none;
+        font-size: 15px;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .custom-time button {
+        background: linear-gradient(145deg, #ffffff, #f1f5f9);
+        border: 1px solid #cbd5e1;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        color: #333;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        transition: all 0.2s;
+    }
+    .custom-time button:hover { background: #ffffff; transform: translateY(-1px); }
+
+    /* Main Number Display */
+    .count-display {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 25px;
+        background: #f8fafc;
+        padding: 15px;
+        border-radius: 12px;
+        border: 1px dashed #cbd5e1;
+    }
+
+    .count-display h2 {
+        font-size: 60px;
+        color: #2563eb;
+        line-height: 1;
+        text-shadow: 2px 2px 4px rgba(37, 99, 235, 0.2);
+    }
+
+    .count-display div { text-align: left; }
+    .count-display p { font-size: 18px; font-weight: 800; color: #64748b; }
+    .count-display span { font-size: 12px; color: #94a3b8; font-weight: 800; letter-spacing: 1px; }
+
+    /* Big Press Button (3D Interactive) */
+    .press-btn-wrapper {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .press-btn {
+        width: 100%;
+        background: linear-gradient(145deg, #3b82f6, #2563eb);
+        color: #fff;
+        border: none;
+        padding: 35px 20px;
+        font-size: 32px;
+        font-weight: 900;
+        border-radius: 15px;
+        cursor: pointer;
+        box-shadow: 0 8px 0 #1d4ed8, 0 15px 20px rgba(37, 99, 235, 0.3);
+        transition: all 0.1s ease;
+        text-align: center;
+        text-decoration: none;
+        display: block;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .press-btn:active, .press-btn:hover {
+        background: linear-gradient(145deg, #2563eb, #1d4ed8);
+        transform: translateY(6px);
+        box-shadow: 0 2px 0 #1e40af, 0 5px 10px rgba(37, 99, 235, 0.3);
+    }
+
+    .press-btn small {
+        font-size: 15px;
+        font-weight: 500;
+        display: block;
+        margin-top: 8px;
+        color: #bfdbfe;
+        text-transform: none;
+        letter-spacing: 0;
+    }
+
+    /* Control Buttons (3D) */
+    .control-btns {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .control-btns a {
+        background: linear-gradient(145deg, #ffffff, #f1f5f9);
+        border: 1px solid #cbd5e1;
+        text-align: center;
+        padding: 15px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #333;
+        font-weight: 800;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 3px 0 #cbd5e1;
+    }
+
+    .control-btns a:hover { 
+        background: #ffffff; 
+        transform: translateY(1px);
+        box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    .control-btns a.restart-btn {
+        background: linear-gradient(145deg, #facc15, #eab308);
+        color: #333;
+        border: none;
+        box-shadow: 0 3px 0 #ca8a04;
+    }
+    .control-btns a.restart-btn:hover { 
+        background: #facc15; 
+        box-shadow: 0 2px 0 #ca8a04;
+    }
+
+    .start-text {
+        text-align: center;
+        font-size: 14px;
+        color: #64748b;
+        margin-top: 15px;
+        font-weight: 600;
+    }
+
+    /* Right Side: Stats Box (3D Card) */
+    .stats-box {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08), inset 0 -3px 0 rgba(0,0,0,0.05);
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .stat-card {
+        background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 15px 10px;
+        text-align: center;
+        box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), 0 4px 6px rgba(0,0,0,0.02);
+    }
+
+    .stat-card p {
+        font-size: 11px;
+        font-weight: 800;
+        color: #64748b;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-card h3 {
+        font-size: 24px;
+        color: #1e293b;
+        font-weight: 900;
+    }
+
+    /* Fake Chart (3D Visual) */
+    .fake-chart {
+        height: 140px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        margin-top: 10px;
+        position: relative;
+        box-shadow: inset 0 4px 8px rgba(0,0,0,0.05);
+        background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+    .fake-chart::after {
+        content: 'Presses per second';
+        position: absolute;
+        bottom: -25px;
+        width: 100%;
+        text-align: center;
+        font-size: 12px;
+        color: #94a3b8;
+        font-weight: bold;
+    }
+
+    /* Player Info */
+    .player-info {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        color: #64748b;
+        margin-top: 15px;
+        background: #f1f5f9;
+        padding: 10px;
+        border-radius: 8px;
+    }
+    .player-info a { color: #2563eb; text-decoration: none; font-weight: 800;}
+    .player-info a:hover { text-decoration: underline; }
+
+    /* Content & Table Section (Professional Layout) */
+    .content-section {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        border: 1px solid #e2e8f0;
+        margin-top: 40px;
+    }
+
+    .content-section h1 { 
+        font-size: 34px; 
+        color: #1e293b; 
+        margin-bottom: 25px; 
+        font-weight: 900;
+        line-height: 1.3;
+    }
+    .content-section h2 { 
+        font-size: 24px; 
+        color: #1e293b; 
+        margin-bottom: 20px; 
+        margin-top: 40px;
+        font-weight: 800;
+        border-left: 5px solid #3b82f6;
+        padding-left: 15px;
+        background: linear-gradient(90deg, #f8fafc, transparent);
+        padding-top: 5px;
+        padding-bottom: 5px;
+        border-radius: 4px;
+    }
+    .content-section p {
+        color: #475569;
+        line-height: 1.8;
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    /* Professional Steps List (OL) */
+    .content-section ol {
+        list-style: none;
+        counter-reset: custom-counter;
+        padding-left: 0;
+        margin-bottom: 25px;
+    }
+    .content-section ol li {
+        position: relative;
+        padding-left: 45px;
+        margin-bottom: 15px;
+        font-size: 16px;
+        line-height: 1.6;
+        color: #475569;
+        background: #f8fafc;
+        padding: 15px 15px 15px 55px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .content-section ol li::before {
+        counter-increment: custom-counter;
+        content: counter(custom-counter);
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #2563eb;
+        color: #fff;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 14px;
+        box-shadow: 0 2px 5px rgba(37,99,235,0.3);
+    }
+
+    /* Professional Checkmark List (UL) */
+    .content-section ul {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 25px;
+    }
+    .content-section ul li {
+        position: relative;
+        padding-left: 35px;
+        margin-bottom: 12px;
+        font-size: 16px;
+        line-height: 1.6;
+        color: #475569;
+    }
+    .content-section ul li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: #10b981; /* Green check */
+        font-weight: 900;
+        font-size: 20px;
+    }
+
+    /* Scoreboard Table (Professional 3D Style) */
+    .table-responsive {
+        overflow-x: auto;
+        margin-top: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        border: 1px solid #e2e8f0;
+        margin-bottom: 15px;
+    }
+    .scoreboard-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+    }
+    .scoreboard-table th, .scoreboard-table td {
+        padding: 15px 20px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 15px;
+        color: #475569;
+    }
+    .scoreboard-table th {
+        background: linear-gradient(145deg, #1e293b, #0f172a);
+        font-weight: 800;
+        color: #ffffff;
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+    }
+    .scoreboard-table tr:hover td {
+        background-color: #f8fafc;
+    }
+
+    /* FAQ Styling (Cards) */
+    .faq-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 20px;
+    }
+    .faq-item {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.02), inset 0 -2px 0 rgba(0,0,0,0.02);
+        transition: 0.3s;
+    }
+    .faq-item:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        transform: translateY(-2px);
+    }
+    .faq-item strong {
+        display: block;
+        color: #1e293b;
+        font-size: 17px;
+        margin-bottom: 8px;
+        font-weight: 800;
+    }
+    .faq-item p {
+        margin: 0;
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .main-content {
+            grid-template-columns: 1fr;
+        }
+        .navbar {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .nav-links {
+            margin-top: 15px;
+        }
+        .control-btns {
+            grid-template-columns: 1fr;
+        }
+        .stats-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .content-section {
+            padding: 25px 15px;
+        }
+        .content-section h1 {
+            font-size: 28px;
+        }
+        .content-section h2 {
+            font-size: 20px;
+            margin-top: 30px;
+        }
+        .count-display h2 {
+            font-size: 45px;
+        }
+        .press-btn {
+            font-size: 24px;
+            padding: 25px 15px;
+        }
+        .content-section ol li {
+            padding-left: 45px;
+        }
+    }
+</style>
+
+<div class="container">
+
+    <!-- Top Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="https://spacebarcounter.live/">📊 spacebarcounter<span>.live</span></a>
+        </div>
+        <div class="nav-links">
+            <a href="https://spacebarcounter.live/">Spacebar Counter</a>
+            <a href="https://spacebarcounter.live/">Tests ▾</a>
+            <a href="https://spacebarcounter.live/">CPS Test ▾</a>
+            <a href="https://spacebarcounter.live/">Top 500</a>
+            <a href="https://spacebarcounter.live/">Games ▾</a>
+            <a href="https://spacebarcounter.live/">Guides ▾</a>
+        </div>
+    </nav>
+
+    <!-- Top Buttons -->
+    <div class="top-buttons">
+        <a href="https://spacebarcounter.live/" class="btn-link btn-login">👤 Log in / Join</a>
+        <a href="https://spacebarcounter.live/" class="btn-link btn-dark">🌙 Dark mode</a>
+        <a href="https://spacebarcounter.live/" class="btn-link btn-yellow">Top 500</a>
+    </div>
+
+    <!-- Main Content (Counter & Stats) -->
+    <div class="main-content">
+
+        <!-- Left Side: Counter Box -->
+        <div class="counter-box">
+            <div class="time-selector">
+                <button class="time-btn">1s</button>
+                <button class="time-btn">2s</button>
+                <button class="time-btn">3s</button>
+                <button class="time-btn">5s</button>
+                <button class="time-btn">7s</button>
+                <button class="time-btn active">10s</button>
+                <button class="time-btn">12s</button>
+                <button class="time-btn">15s</button>
+                <button class="time-btn">20s</button>
+                <button class="time-btn">25s</button>
+                <button class="time-btn">30s</button>
+                <button class="time-btn">50s</button>
+                <button class="time-btn">1m</button>
+                <button class="time-btn">2m</button>
+            </div>
+
+            <div class="custom-time">
+                <input type="number" placeholder="sec" min="1" max="300">
+                <button>Set time</button>
+            </div>
+
+            <div class="count-display">
+                <h2>0</h2>
+                <div>
+                    <p>10.0</p>
+                    <span>SECONDS LEFT</span>
+                </div>
+                <p style="margin-left: auto; font-size: 14px; color: #94a3b8; text-transform:uppercase;">PRESSES</p>
+            </div>
+
+            <div class="press-btn-wrapper">
+                <a href="https://spacebarcounter.live/" class="press-btn">
+                    Press SPACEBAR
+                    <small>or tap this pad on a phone</small>
+                </a>
+            </div>
+
+            <div class="control-btns">
+                <a href="https://spacebarcounter.live/" class="restart-btn">Restart</a>
+                <a href="https://spacebarcounter.live/">Stop</a>
+                <a href="https://spacebarcounter.live/">Full screen</a>
+            </div>
+
+            <p class="start-text">Press the spacebar to start the timer.</p>
+        </div>
+
+        <!-- Right Side: Stats Box -->
+        <div class="stats-box">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Avg PPS</p>
+                    <h3>–</h3>
+                </div>
+                <div class="stat-card">
+                    <p>Max PPS</p>
+                    <h3>–</h3>
+                </div>
+                <div class="stat-card">
+                    <p>Min PPS</p>
+                    <h3>–</h3>
+                </div>
+                <div class="stat-card">
+                    <p>Consistency</p>
+                    <h3>–</h3>
+                </div>
+                <div class="stat-card">
+                    <p>Your Best</p>
+                    <h3>35</h3>
+                </div>
+                <div class="stat-card">
+                    <p>Attempts</p>
+                    <h3>1</h3>
+                </div>
+            </div>
+
+            <div class="fake-chart"></div>
+
+            <div class="player-info">
+                <span>👤 Player: Guest</span>
+                <a href="https://spacebarcounter.live/">change</a>
+                <span>·</span>
+                <a href="https://spacebarcounter.live/">Top 500</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Text Content & Table Section -->
+    <div class="content-section">
+
+        <h1>Spacebar Counter: Test Your Spacebar Speed Online</h1>
+        <p>A <strong>Spacebar Counter</strong> is a free online tool that measures how many times you can press the spacebar within a set time. It is perfect for gamers who want to warm up, friends who want to settle a challenge, or anyone curious about their tapping speed. No download, no signup — just open the page and start pressing.</p>
+        <p>Our <strong>Spacebar Counter</strong> works directly in your browser. It listens for real keyboard presses and ignores the repeat signal your keyboard sends when you hold the key down, so holding the spacebar never inflates your score. Every press is counted and shown live on screen.</p>
+
+        <h2>How to Use the Spacebar Counter</h2>
+        <p>Using our <strong>Spacebar Counter</strong> is simple:</p>
+        <ol>
+            <li><strong>Set your time</strong> — choose from 1 second up to 2 minutes, or type any custom time you like.</li>
+            <li><strong>Click "Set Time"</strong> — the timer is ready.</li>
+            <li><strong>Start pressing</strong> — the first press starts the timer and counts as press number one.</li>
+            <li><strong>Keep tapping</strong> — your presses are counted live until the timer reaches zero.</li>
+            <li><strong>View your result</strong> — see your total presses, presses per second (PPS), and your score.</li>
+            <li><strong>Restart</strong> — press the Restart button to try again and beat your best.</li>
+        </ol>
+        <p>On a phone or tablet, you do not need a keyboard. Simply tap the large pad with your thumb, and each tap counts as one press.</p>
+
+        <h2>Why Use Our Spacebar Counter?</h2>
+        <ul>
+            <li><strong>Free and unblocked</strong> — works in any browser, on any device, with no installation.</li>
+            <li><strong>Accurate counting</strong> — real key presses only, no fake counts from holding the key.</li>
+            <li><strong>Custom test times</strong> — from a quick 1-second burst to a full 2-minute endurance run.</li>
+            <li><strong>Live results</strong> — watch your total and speed update as you press.</li>
+            <li><strong>Personal best tracking</strong> — your best score for each test time is saved in your browser.</li>
+            <li><strong>Top 500 challenge</strong> — submit your best score and compete with players from around the world.</li>
+        </ul>
+
+        <h2>What Is a Good Spacebar Score?</h2>
+        <p>Most people press the spacebar about 4 to 7 times per second on a 10-second test. Regular practice can push this to 8 or 10 presses per second. Short bursts are always faster than long runs, so a 1-second score will be higher than a 1-minute score. Use your own results to track progress rather than comparing with others.</p>
+
+        <h2>Spacebar Counter for Gaming and Challenges</h2>
+        <p>Gamers use the <strong>Spacebar Counter</strong> to warm up their fingers before a match. Many games use the spacebar for jumping, shooting, or confirming actions, so a quick practice session can sharpen your reaction. The Spacebar Counter is also a popular challenge on social media — take the same test time as your friends and compare totals to see who is fastest.</p>
+
+        <!-- Top 500 Table -->
+        <h2>Top Spacebar Scores for 10s</h2>
+        <div class="table-responsive">
+            <table class="scoreboard-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>Presses</th>
+                        <th>Per sec</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><strong>iamelite</strong></td>
+                        <td>134</td>
+                        <td>13.40</td>
+                        <td>Oct 31, 2026</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><strong>Neymar456</strong></td>
+                        <td>126</td>
+                        <td>12.60</td>
+                        <td>Oct 30, 2026</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><strong>monkey man</strong></td>
+                        <td>120</td>
+                        <td>12.00</td>
+                        <td>Oct 28, 2026</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><strong>SaceBar-Team</strong></td>
+                        <td>117</td>
+                        <td>11.70</td>
+                        <td>Oct 22, 2026</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td><strong>rusty17491</strong></td>
+                        <td>102</td>
+                        <td>10.20</td>
+                        <td>Nov 3, 2026</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="font-size: 13px; color: #94a3b8; font-style: italic; margin-bottom: 30px;">Showing the best score for each player on the 10s list. Scores are player-submitted and checked by automated rules and moderators.</p>
+
+        <h2>Tips to Press the Spacebar Faster</h2>
+        <ul>
+            <li>Keep your hand relaxed and your finger hovering above the key.</li>
+            <li>Use short, light strokes and let the key return fully between presses.</li>
+            <li>Try different fingers or your thumb to find the most comfortable rhythm.</li>
+            <li>Practice in short sessions with rest breaks.</li>
+            <li>Use the same keyboard and browser for fair comparisons.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <strong>Is the Spacebar Counter free?</strong>
+                <p>Yes, it is completely free and needs no registration.</p>
+            </div>
+            <div class="faq-item">
+                <strong>Does holding the spacebar increase my score?</strong>
+                <p>No. The tool ignores the keyboard's repeat signal, so only real presses are counted.</p>
+            </div>
+            <div class="faq-item">
+                <strong>Can I use it on my phone?</strong>
+                <p>Yes. Tap the on-screen pad with your thumb or finger.</p>
+            </div>
+            <div class="faq-item">
+                <strong>Can I set my own test time?</strong>
+                <p>Yes, you can type any time in seconds and press Set Time.</p>
+            </div>
+            <div class="faq-item">
+                <strong>How is presses per second calculated?</strong>
+                <p>Total presses divided by the number of seconds. For example, 60 presses in 10 seconds equals 6 PPS.</p>
+            </div>
+            <div class="faq-item">
+                <strong>Can I test a faulty spacebar with this tool?</strong>
+                <p>Yes. If a key misses presses or double-registers, you will see it in your results.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
